@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>last30days 展示站（非原版）</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#0b1020;color:#e8ecf8;line-height:1.6}
+a{color:#8ab4ff}.banner{background:#7c2d12;color:#fff;padding:14px 20px;font-weight:700;text-align:center}
+.wrap{max-width:1180px;margin:auto;padding:24px}h1{font-size:42px;margin:8px 0}.sub{color:#aab4d4;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#151b33;border:1px solid #2a3560;border-radius:16px;padding:18px;margin:14px 0}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #3a4675;background:#0d1330;color:#fff;margin:6px 0}
+button{background:#6d5cff;color:#fff;border:0;padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:700;margin:4px}button.alt{background:#24305e}
+pre{background:#070b18;padding:16px;border-radius:12px;overflow:auto;white-space:pre-wrap}.tag{display:inline-block;background:#24305e;padding:2px 10px;border-radius:99px;margin:2px;font-size:13px}
+.mock{color:#fbbf24;font-weight:700}.ok{color:#4ade80}.blocked{color:#f87171}.subset{color:#facc15}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #2a3560;padding:8px;text-align:left;vertical-align:top}
+.bar{height:10px;background:#24305e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6d5cff,#22d3ee)}
+label.chk{display:inline-block;margin:4px 10px 4px 0}small{color:#aab4d4}
+</style></head><body>
+<div class="banner">⚠️ 誠實標示：這是繁體中文學習展示站，非原版、非官方；所有研究結果皆為本機 mock 模擬資料，不連 Reddit／X／YouTube 等真實平台、不使用任何 API key、不執行原專案程式。</div>
+<div class="wrap">
+<p><span class="tag">mvanhorn/last30days-skill</span><span class="tag">★ 88,657（任務提供）</span><span class="tag">MIT</span><span class="tag">Python 3.12+</span></p>
+<h1>/last30days</h1><p class="sub">AI agent 主導的搜尋引擎：不用編輯排名，用 upvotes、likes、觀看數與真金白銀（Polymarket 賠率）評分，搜「人」最近 30 天在說什麼，合成一份 brief。</p>
+<p>原版：<a href="https://github.com/mvanhorn/last30days-skill">github.com/mvanhorn/last30days-skill</a>（README 追蹤 v4 pipeline，runtime 規格在 skills/last30days/SKILL.md）</p>
+
+<section class="card"><h2>核心真操作：輸入主題 → 近 30 天研究報告（mock）</h2>
+<label>主題（人／公司／產品／技術／A vs B）</label><input id="topic" value="AI coding agents">
+<label>模式</label><select id="mode"><option value="topic">一般主題</option><option value="person">人物（會前功課）</option><option value="company">公司（專利＋職缺 secret signals）</option><option value="vs">工具比較 A vs B</option><option value="discover">探索模式 what's exploding?</option><option value="trip">旅行前</option><option value="learn">快速學會 prompting</option></select>
+<label>深度</label><select id="depth"><option>--quick 快速</option><option selected>標準</option><option>深度（逐字稿＋留言）</option></select>
+<div id="sources"></div>
+<button onclick="runResearch()">▶ 執行 /last30days（模擬）</button><button class="alt" onclick="preset('Peter Steinberger','person')">範例：人物</button>
+<button class="alt" onclick="preset('Apple','company')">範例：公司</button><button class="alt" onclick="preset('OpenClaw vs Hermes','vs')">範例：vs</button>
+<div id="progress"></div><div id="report"></div>
+<button class="alt" onclick="exportJSON()">匯出 --emit=json</button><button class="alt" onclick="saveLibrary()">存入研究庫 library（本機記憶）</button>
+<pre id="jsonOut">尚未產生報告</pre></section>
+
+<section class="card"><h2>它怎麼運作（README 7 步）</h2><ol>
+<li>你打一個主題：人、公司、產品、技術、「X vs Y」都可以。</li>
+<li>Agent 解析關鍵人物：X 帳號（含創辦人）、GitHub repo、subreddit、TikTok hashtag、YouTube 頻道。</li>
+<li>所有來源平行搜尋，多重查詢擴展，依互動、相關性、新鮮度評分。</li>
+<li>深度內容：YouTube 完整逐字稿、Reddit 熱門留言＋upvote 數、TikTok 字幕、Polymarket 賠率——不只標題連結。</li>
+<li>同一故事合併成一個 cluster，不重複列三次。</li>
+<li>合成一份 brief：有數據、有引用、依真人互動排序——「什麼重要」而非「我找到什麼」。</li>
+<li>之後 session 變成專家：可追問、寫 prompt、草擬信件、規劃行程。</li></ol></section>
+
+<section class="card"><h2>來源盤點（依真人訊號評分）</h2><div id="sourceTable"></div>
+<p><small>零設定可用：Reddit（含留言）、Hacker News、Polymarket、GitHub，公司主題另加專利與 careers page。首次執行 setup wizard 約 30 秒解鎖 X、YouTube、TikTok、arXiv、Techmeme 等。可用性取決於憑證、已裝工具、主題與 opt-in。</small></p></section>
+
+<section class="card"><h2>技能搜尋／安裝組裝</h2>
+<input id="skillQ" placeholder="搜尋安裝方式：claude / codex / cursor / openclaw / grok / desktop…" oninput="renderInstall()">
+<div id="installList"></div>
+<label>組裝：目標 host</label><select id="host" onchange="assemble()"><option>claude-code</option><option>codex</option><option>cursor</option><option>gemini-cli</option><option>github-copilot</option><option>windsurf</option><option>cline</option><option>opencode</option><option>goose</option></select>
+<label><input type="checkbox" id="globalFlag" checked style="width:auto"> -g 全域安裝（跨專案）</label>
+<pre id="installCmd"></pre><button onclick="copyText('installCmd')">複製指令</button>
+<p><small>Claude Code 推薦 marketplace（自動更新）：<code>/plugin marketplace add mvanhorn/last30days-skill</code> → <code>/plugin install last30days</code>。注意：marketplace 版與 npx skills 版同時裝會出現兩個 /last30days，一台機器用一種即可。更新：<code>npx skills update last30days -g</code>；列出／移除：<code>npx skills list -g</code>／<code>npx skills remove last30days -g</code>。</small></p></section>
+
+<section class="card"><h2>設定／診斷模擬：setup wizard・doctor・preflight</h2>
+<button onclick="doctor()">執行 doctor（模擬診斷來源）</button><button class="alt" onclick="preflight()">--preflight 預檢（不讀 cookie、不寫檔）</button>
+<pre id="diag">尚未診斷</pre>
+<h3>Bring your own keys（摘要）</h3><table>
+<tr><th>來源</th><th>需要什麼</th><th>成本</th></tr>
+<tr><td>Reddit+HN+Polymarket+GitHub+StockTwits+專利/careers</td><td>無</td><td>免費</td></tr>
+<tr><td>arXiv+Techmeme+Yahoo Finance</td><td>免費 CLI，首次 setup 自動裝</td><td>免費</td></tr>
+<tr><td>X / Twitter</td><td>X_BEARER_TOKEN 或瀏覽器登入 session 或 XQUIK/XAI key</td><td>依方案</td></tr>
+<tr><td>YouTube</td><td>brew install yt-dlp</td><td>免費</td></tr>
+<tr><td>TikTok/IG/Threads/Pinterest/LinkedIn/YT留言</td><td>ScrapeCreators key</td><td>10,000 次免費後 PAYG</td></tr>
+<tr><td>Web search</td><td>Brave Search key</td><td>2,000 次/月免費</td></tr>
+<tr><td>Perplexity</td><td>Perplexity 或 OpenRouter key</td><td>PAYG</td></tr></table>
+<p><small>資料處理：預設全在本機；設定 reasoning provider key（OPENAI/XAI/OPENROUTER/GOOGLE/GEMINI）才會把主題與片段送去 rerank，否則用本機評分。LAST30DAYS_STORE=1 時存 SQLite research.db。研究檔預設存 ~/Documents/Last30Days/，可用 LAST30DAYS_MEMORY_DIR／--save-dir／--output／--save-suffix 調整。macOS 可用 Keychain 存 key（setup-keychain.sh）。</small></p></section>
+
+<section class="card"><h2>研究庫 Library（子集模擬）</h2>
+<input id="libQ" placeholder="搜尋已存研究：例如 MCP" oninput="renderLib()"><div id="libList"><small>尚無存檔。先產生報告再按「存入研究庫」。</small></div>
+<p><small>原版：library feed 產生 index.html＋Atom feed.xml＋brief 頁（--publish 才公開）；library search 離線確定性搜尋；--store＋watchlist.py 排程監測（Slack/webhook）＋briefing.py 日/週摘要。本站僅記憶體內子集。</small></p></section>
+
+<section class="card"><h2>覆蓋對照（編號盤點）</h2><div id="coverage"></div></section>
+</div>
+<script>
+const SOURCES=[
+["Reddit","未過濾的真心話，熱門留言＋真實 upvote，免 key",1],["X / Twitter","熱門觀點、專家串、即時反應",1],
+["YouTube","45 分鐘深挖，完整逐字稿找關鍵句",1],["TikTok","創作者觸及與互動",1],["Instagram Reels","影響者視角＋逐字稿",0],
+["Hacker News","開發者共識，points＋comments",1],["Polymarket","真金白銀賠率，非意見",1],["GitHub","PR 速度、星數、release、issues",1],
+["Digg","故事 cluster＋Digg Score",0],["arXiv","炒作背後的論文，免 key",0],["Techmeme","科技新聞編輯層，30 天窗",0],
+["Yahoo Finance","股價 30 天走勢 vs S&P 500",0],["LinkedIn","專業訊號，文章加權",0],["Meta Ads","品牌付費在說什麼",0],
+["StockTwits","交易者情緒（ticker/crypto 自動啟動）",0],["Threads","文字層對話",0],["Pinterest","視覺探索、saves",0],
+["Xiaohongshu 小紅書","中文生活/產品訊號，--search xhs",0],["Bluesky","去中心化社交層",0],["Perplexity","Agent API 合成/Deep Research",0],
+["DEV Community","開發者文章，opt-in",0],["Truth Social","需 token",0],["Telegram","指定頻道，opt-in",0],
+["Trustpilot","公司評分與 AI 摘要，opt-in",0],["Amazon","產品評分/價格/評論，opt-in",0],["DripStack","財經電子報，opt-in",0],
+["Jobs / careers","公司在招什麼，secret signals",1],["Patents 專利","美國新專利申請，secret signals",1],
+["Local corpus","本機 Markdown/文字/PDF，opt-in",0],["Web","編輯報導與部落格比較",1]];
+const INSTALLS=[
+["Claude Code（推薦）","/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days","marketplace 自動更新"],
+["Codex/Cursor/Copilot/Gemini CLI 等 50+ hosts","npx skills add mvanhorn/last30days-skill -g","-g 全域；不加則專案內 ./.skills/"],
+["Grok Build CLI","grok plugin marketplace add mvanhorn/last30days-skill\ngrok plugin install last30days","--trust 跳過確認"],
+["claude.ai web","下載 last30days.skill → Customize > Skills > + > Create skill > Upload","需開啟 Code execution"],
+["Claude Desktop","下載 .mcpb 拖入 Settings > Extensions","需 Python 3.12+；key 存 OS keychain"],
+["OpenClaw","clawhub install last30days-official","clawhub update 更新"],
+["Manual 開發者","git clone https://github.com/mvanhorn/last30days-skill.git\nln -s \"$(pwd)/last30days-skill/skills/last30days\" ~/.claude/skills/last30days","symlink 同步工作樹；build-skill.sh 產 .skill"]];
+let lastReport=null,library=[];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function rnd(seed,n){return (hash(seed)%1000)/1000*n}
+document.getElementById("sources").innerHTML="<p><small>勾選來源（預設零設定來源）：</small></p>"+SOURCES.map((s,i)=>'<label class="chk"><input type="checkbox" class="src" value="'+esc(s[0])+'" '+(s[2]?"checked":"")+' style="width:auto"> '+esc(s[0])+"</label>").join("");
+document.getElementById("sourceTable").innerHTML="<table><tr><th>來源</th><th>人們告訴你什麼</th><th>預設</th></tr>"+SOURCES.map(s=>"<tr><td><b>"+esc(s[0])+"</b></td><td>"+esc(s[1])+"</td><td>"+(s[2]?"零設定/自動":"需設定/opt-in")+"</td></tr>").join("")+"</table>";
+function preset(t,m){document.getElementById("topic").value=t;document.getElementById("mode").value=m;runResearch()}
+function runResearch(){
+ const topic=document.getElementById("topic").value.trim()||"AI agents";
+ const mode=document.getElementById("mode").value;
+ const chosen=[...document.querySelectorAll(".src:checked")].map(x=>x.value);
+ if(!chosen.length){alert("至少勾一個來源");return}
+ const steps=["解析關鍵帳號/repo/subreddit/hashtag","平行搜尋 "+chosen.length+" 個來源","依互動/相關/新鮮評分","同故事合併 cluster","AI judge 合成 brief"];
+ document.getElementById("progress").innerHTML=steps.map((s,i)=>"<div>"+(i+1)+". "+esc(s)+" ✓ <span class='mock'>(mock)</span></div>").join("");
+ const angles={topic:["社群熱議主線","實作踩坑與解法","反方聲音"],person:["本月在做什麼","近期發言與爭議","GitHub 產出速度"],company:["未宣布動向","Jobs Page Secret Signal","Patent Secret Signal"],vs:["定位差異：不是競品是分層","架構/記憶/安全比較","各自最適合誰"],discover:["速度排名主題 1","速度排名主題 2","可寫角度 podcast/X"],trip:["關閉/維修情報","社群實測心得","排隊與費用真相"],learn:["社群驗證的 prompt 結構","常見錯誤","可直接用的 production prompt"]};
+ const stories=angles[mode].map((a,i)=>{
+   const src=chosen[i%chosen.length],score=Math.round(55+rnd(topic+a,44));
+   const eng=Math.round(120+rnd(topic+src+i,4800));
+   return {headline:topic+" — "+a,source:src,score:score,engagement:eng,
+     summary:"（mock）近 30 天在 "+src+" 上，關於「"+topic+"」的「"+a+"」討論升溫；本站以確定性假資料示範原版的 cluster＋quote line＋賠率行格式，非真實搜尋結果。",
+     quote:"（mock 引言）這正是社群本月反覆提到的重點。 — "+src+" 熱門留言，"+eng+" 次互動",
+     odds:mode==="company"||i===0?("Polymarket（mock）：相關事件 "+(40+Math.round(rnd(topic+i,55)))+"%（30 天移動 +"+(1+Math.round(rnd(topic+"o"+i,12)))+" 點）"):""};
+ }).sort((a,b)=>b.score-a.score);
+ lastReport={topic:topic,mode:mode,window_days:30,mock:true,sources_searched:chosen,stories:stories,
+   finance_line:mode==="company"?"Yahoo Finance（mock）：股價 30 天 +4.2%，S&P 500 +1.1%，最大單日 +2.3%":"",
+   followup:"/last30days \""+topic+"\" 後續追問（mock）"};
+ document.getElementById("report").innerHTML="<h3>📋 Brief："+esc(topic)+" <span class='mock'>（mock 資料）</span></h3>"+
+  "<p><small>指令：/last30days "+esc(topic)+"　|　來源 "+chosen.length+" 個："+esc(chosen.join("、"))+"　|　依互動評分排序</small></p>"+
+  stories.map((s,i)=>"<div class='card'><b>"+(i+1)+". "+esc(s.headline)+"</b> <span class='tag'>"+esc(s.source)+"</span><span class='tag'>score "+s.score+"</span><div class='bar'><i style='width:"+s.score+"%'></i></div><p>"+esc(s.summary)+"</p><blockquote>"+esc(s.quote)+"</blockquote>"+(s.odds?"<p>🎲 "+esc(s.odds)+"</p>":"")+"</div>").join("")+
+  (lastReport.finance_line?"<p>📈 "+esc(lastReport.finance_line)+"</p>":"")+
+  "<p><small>熱門是訊號不是真相：重要決策前請查原始來源（原版亦如此提醒）。</small></p>";
+ document.getElementById("jsonOut").textContent=JSON.stringify(lastReport,null,2);
+}
+function exportJSON(){if(!lastReport)runResearch();document.getElementById("jsonOut").textContent="python3 skills/last30days/scripts/last30days.py \""+lastReport.topic+"\" --emit=json\n\n"+JSON.stringify(lastReport,null,2)}
+function saveLibrary(){if(!lastReport)runResearch();library.unshift({topic:lastReport.topic,date:new Date().toISOString().slice(0,10),stories:lastReport.stories.length});renderLib()}
+function renderLib(){const q=(document.getElementById("libQ").value||"").toLowerCase();const rows=library.filter(x=>x.topic.toLowerCase().includes(q));
+ document.getElementById("libList").innerHTML=rows.length?rows.map(x=>"<div>📚 <b>"+esc(x.topic)+"</b> — "+x.date+"，"+x.stories+" 則故事（mock）</div>").join(""):"<small>無符合的研究存檔。</small>"}
+function renderInstall(){const q=(document.getElementById("skillQ").value||"").toLowerCase();
+ document.getElementById("installList").innerHTML=INSTALLS.filter(x=>x.join(" ").toLowerCase().includes(q)).map(x=>"<div class='card'><b>"+esc(x[0])+"</b><pre>"+esc(x[1])+"</pre><small>"+esc(x[2])+"</small></div>").join("")||"<p>無符合安裝方式</p>"}
+function assemble(){const h=document.getElementById("host").value,g=document.getElementById("globalFlag").checked?" -g":"";
+ document.getElementById("installCmd").textContent=h==="claude-code"&&g?"/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days\n# 或 npx 版：npx skills add mvanhorn/last30days-skill -g -a claude-code":"npx skills add mvanhorn/last30days-skill"+g+" -a "+h}
+function copyText(id){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(id).textContent)}
+function doctor(){document.getElementById("diag").textContent="[mock doctor] Reddit ✓ 零設定\n[mock] Hacker News ✓\n[mock] Polymarket ✓\n[mock] GitHub ✓\n[mock] X ✗ 未設 X_BEARER_TOKEN／未登入瀏覽器\n[mock] YouTube ? 需 yt-dlp\n[mock] TikTok/IG ? 需 ScrapeCreators key\n建議：跑一次 /last30days 觸發 setup wizard（約 30 秒）"}
+function preflight(){document.getElementById("diag").textContent="[mock --preflight] config 來源：~/.config/last30days/.env（未讀取）\nbrowser-cookie 計畫：詢問後才讀\nplanned writes：~/Documents/Last30Days/<slug>-raw.md\n不讀 cookie、不寫檔、不跑研究 ✓"}
+const COV=[
+["L01","/last30days <topic> 主題輸入產生 brief","mock","核心操作可玩，資料為確定性假資料"],
+["L02","人物/公司/vs/探索/旅行/學習等用途模式","子集","7 種模式模板，非真實解析"],
+["L03","30 個來源平行搜尋（Reddit…Web）","mock","勾選＋盤點表，未真連平台"],
+["L04","依 upvotes/likes/views/賠率評分排序","已做","本機 score 計算與排序條"],
+["L05","同故事合併 cluster","mock","以角度 cluster 示範"],
+["L06","quote line＋Polymarket odds line＋Yahoo Finance line","mock","格式重現，數字假造並標示"],
+["L07","零設定來源 vs bring-your-own-keys 表","已做","README 摘要表"],
+["L08","Claude Code marketplace 安裝","已做","指令組裝＋複製"],
+["L09","npx skills 50+ hosts 安裝/更新/移除","已做","host 選擇器組裝 -g/-a"],
+["L10","Grok/claude.ai/Desktop .mcpb/OpenClaw/manual","子集","列指令，未實際安裝"],
+["L11","setup wizard / doctor / --preflight","mock","模擬診斷輸出"],
+["L12","--emit=json 結構化輸出","已做","產生版本化風格 JSON"],
+["L13","topic-less discovery 趨勢探索","mock","探索模式模板"],
+["L14","--store/watchlist/briefing/library feed+search","子集","記憶體研究庫搜尋"],
+["L15","Jobs/Patent Secret Signals","mock","公司模式故事示範"],
+["L16","實體辨識（Apple→公司/官網/ticker）","子集","模式選擇代替自動解析"],
+["L17","真實 API/cookies/yt-dlp/ScrapeCreators 抓取","blocked","無 key、不執行原專案、本站不連平台"],
+["L18","Python 引擎與 175 scripts、reranking provider","blocked","不執行原專案程式"]];
+document.getElementById("coverage").innerHTML="<table><tr><th>編號</th><th>原版功能</th><th>狀態</th><th>說明</th></tr>"+COV.map(c=>"<tr><td>"+c[0]+"</td><td>"+esc(c[1])+"</td><td class='"+(c[2]==="已做"?"ok":c[2]==="blocked"?"blocked":c[2]==="mock"?"mock":"subset")+"'>"+c[2]+"</td><td>"+esc(c[3])+"</td></tr>").join("")+"</table><p><small>合計 18 項：已做 5、mock 7、子集 4、blocked 2。</small></p>";
+renderInstall();assemble();runResearch();
+</script></body></html>
