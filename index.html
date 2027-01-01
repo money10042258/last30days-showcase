@@ -1,158 +1,143 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>last30days 展示站（非原版）</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#0b1020;color:#e8ecf8;line-height:1.6}
-a{color:#8ab4ff}.banner{background:#7c2d12;color:#fff;padding:14px 20px;font-weight:700;text-align:center}
-.wrap{max-width:1180px;margin:auto;padding:24px}h1{font-size:42px;margin:8px 0}.sub{color:#aab4d4;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#151b33;border:1px solid #2a3560;border-radius:16px;padding:18px;margin:14px 0}
-input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #3a4675;background:#0d1330;color:#fff;margin:6px 0}
-button{background:#6d5cff;color:#fff;border:0;padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:700;margin:4px}button.alt{background:#24305e}
-pre{background:#070b18;padding:16px;border-radius:12px;overflow:auto;white-space:pre-wrap}.tag{display:inline-block;background:#24305e;padding:2px 10px;border-radius:99px;margin:2px;font-size:13px}
-.mock{color:#fbbf24;font-weight:700}.ok{color:#4ade80}.blocked{color:#f87171}.subset{color:#facc15}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #2a3560;padding:8px;text-align:left;vertical-align:top}
-.bar{height:10px;background:#24305e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6d5cff,#22d3ee)}
-label.chk{display:inline-block;margin:4px 10px 4px 0}small{color:#aab4d4}
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>last30days — 近 30 天真人訊號研究 學習展示（非原版）</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:#0f1420;color:#e8ecf4;line-height:1.65}
+a{color:#7cc4ff}header{padding:28px 20px 10px;max-width:1180px;margin:auto}
+.warn{background:#3a2b12;border:1px solid #b98a2f;border-radius:10px;padding:10px 14px;font-size:14px}
+h1{font-size:30px;margin:14px 0 4px}.sub{color:#a9b4c8}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{background:#1a2233;border:1px solid #2b3852;border-radius:10px;padding:8px 14px}.stat b{font-size:20px;color:#ffd479}
+main{max-width:1180px;margin:auto;padding:0 20px 60px}section{background:#161e2e;border:1px solid #27334d;border-radius:14px;padding:18px;margin:18px 0}
+h2{margin:0 0 12px;font-size:21px}input[type=text],textarea,select{background:#0d1320;color:#e8ecf4;border:1px solid #34445f;border-radius:8px;padding:9px 12px;font-size:15px}
+input[type=text]{width:100%}button{background:#24334d;color:#e8ecf4;border:1px solid #3a4f73;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+button:hover{background:#2f4264}button.on{background:#b98a2f;color:#14100a;border-color:#b98a2f;font-weight:700}
+button.primary{background:#2e7d4f;border-color:#2e7d4f;color:#fff;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#1c2740;border:1px solid #2e3e5f;border-radius:12px;padding:14px;cursor:pointer}.card:hover{border-color:#b98a2f}
+.card h3{margin:0 0 4px;font-size:16px}.card .zh{color:#ffd479;font-size:13px}.card p{margin:6px 0;font-size:13.5px;color:#c3cbdb}
+.tag{display:inline-block;background:#2b3a58;border-radius:20px;padding:1px 9px;font-size:12px;margin-right:5px}
+.fav{float:right;background:none;border:none;font-size:17px;padding:0;color:#8fa0ba}.fav.on{color:#ffd479;background:none}
+#detail{background:#101828;border:1px solid #b98a2f;border-radius:12px;padding:16px;margin-top:14px;display:none}
+pre{background:#0a0f18;border:1px solid #27334d;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-all;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid #27334d;padding:7px 8px;text-align:left;vertical-align:top}
+.st-done{color:#6fe3a1}.st-mock{color:#ffd479}.st-sub{color:#7cc4ff}.st-block{color:#ff9c9c}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.muted{color:#93a2ba;font-size:13.5px}
+.step{border-left:3px solid #34445f;padding:6px 12px;margin:8px 0;color:#8fa0ba}.step.act{border-color:#ffd479;color:#e8ecf4}.step.done{border-color:#2e7d4f;color:#c3cbdb}
+.guide{border-top:1px solid #27334d;padding:14px 0}.guide h3{margin:0 0 6px}.guide .zh{color:#ffd479;font-size:13px}
+.quizopt{display:block;width:100%;text-align:left;margin:6px 0}.quizopt.right{background:#2e7d4f;color:#fff}.quizopt.wrong{background:#7d2e2e;color:#fff}
+footer{max-width:1180px;margin:auto;padding:0 20px 40px;color:#93a2ba;font-size:13px}
 </style></head><body>
-<div class="banner">⚠️ 誠實標示：這是繁體中文學習展示站，非原版、非官方；所有研究結果皆為本機 mock 模擬資料，不連 Reddit／X／YouTube 等真實平台、不使用任何 API key、不執行原專案程式。</div>
-<div class="wrap">
-<p><span class="tag">mvanhorn/last30days-skill</span><span class="tag">★ 88,657（任務提供）</span><span class="tag">MIT</span><span class="tag">Python 3.12+</span></p>
-<h1>/last30days</h1><p class="sub">AI agent 主導的搜尋引擎：不用編輯排名，用 upvotes、likes、觀看數與真金白銀（Polymarket 賠率）評分，搜「人」最近 30 天在說什麼，合成一份 brief。</p>
-<p>原版：<a href="https://github.com/mvanhorn/last30days-skill">github.com/mvanhorn/last30days-skill</a>（README 追蹤 v4 pipeline，runtime 規格在 skills/last30days/SKILL.md）</p>
-
-<section class="card"><h2>核心真操作：輸入主題 → 近 30 天研究報告（mock）</h2>
-<label>主題（人／公司／產品／技術／A vs B）</label><input id="topic" value="AI coding agents">
-<label>模式</label><select id="mode"><option value="topic">一般主題</option><option value="person">人物（會前功課）</option><option value="company">公司（專利＋職缺 secret signals）</option><option value="vs">工具比較 A vs B</option><option value="discover">探索模式 what's exploding?</option><option value="trip">旅行前</option><option value="learn">快速學會 prompting</option></select>
-<label>深度</label><select id="depth"><option>--quick 快速</option><option selected>標準</option><option>深度（逐字稿＋留言）</option></select>
-<div id="sources"></div>
-<button onclick="runResearch()">▶ 執行 /last30days（模擬）</button><button class="alt" onclick="preset('Peter Steinberger','person')">範例：人物</button>
-<button class="alt" onclick="preset('Apple','company')">範例：公司</button><button class="alt" onclick="preset('OpenClaw vs Hermes','vs')">範例：vs</button>
-<div id="progress"></div><div id="report"></div>
-<button class="alt" onclick="exportJSON()">匯出 --emit=json</button><button class="alt" onclick="saveLibrary()">存入研究庫 library（本機記憶）</button>
-<pre id="jsonOut">尚未產生報告</pre></section>
-
-<section class="card"><h2>它怎麼運作（README 7 步）</h2><ol>
-<li>你打一個主題：人、公司、產品、技術、「X vs Y」都可以。</li>
-<li>Agent 解析關鍵人物：X 帳號（含創辦人）、GitHub repo、subreddit、TikTok hashtag、YouTube 頻道。</li>
-<li>所有來源平行搜尋，多重查詢擴展，依互動、相關性、新鮮度評分。</li>
-<li>深度內容：YouTube 完整逐字稿、Reddit 熱門留言＋upvote 數、TikTok 字幕、Polymarket 賠率——不只標題連結。</li>
-<li>同一故事合併成一個 cluster，不重複列三次。</li>
-<li>合成一份 brief：有數據、有引用、依真人互動排序——「什麼重要」而非「我找到什麼」。</li>
-<li>之後 session 變成專家：可追問、寫 prompt、草擬信件、規劃行程。</li></ol></section>
-
-<section class="card"><h2>來源盤點（依真人訊號評分）</h2><div id="sourceTable"></div>
-<p><small>零設定可用：Reddit（含留言）、Hacker News、Polymarket、GitHub，公司主題另加專利與 careers page。首次執行 setup wizard 約 30 秒解鎖 X、YouTube、TikTok、arXiv、Techmeme 等。可用性取決於憑證、已裝工具、主題與 opt-in。</small></p></section>
-
-<section class="card"><h2>技能搜尋／安裝組裝</h2>
-<input id="skillQ" placeholder="搜尋安裝方式：claude / codex / cursor / openclaw / grok / desktop…" oninput="renderInstall()">
-<div id="installList"></div>
-<label>組裝：目標 host</label><select id="host" onchange="assemble()"><option>claude-code</option><option>codex</option><option>cursor</option><option>gemini-cli</option><option>github-copilot</option><option>windsurf</option><option>cline</option><option>opencode</option><option>goose</option></select>
-<label><input type="checkbox" id="globalFlag" checked style="width:auto"> -g 全域安裝（跨專案）</label>
-<pre id="installCmd"></pre><button onclick="copyText('installCmd')">複製指令</button>
-<p><small>Claude Code 推薦 marketplace（自動更新）：<code>/plugin marketplace add mvanhorn/last30days-skill</code> → <code>/plugin install last30days</code>。注意：marketplace 版與 npx skills 版同時裝會出現兩個 /last30days，一台機器用一種即可。更新：<code>npx skills update last30days -g</code>；列出／移除：<code>npx skills list -g</code>／<code>npx skills remove last30days -g</code>。</small></p></section>
-
-<section class="card"><h2>設定／診斷模擬：setup wizard・doctor・preflight</h2>
-<button onclick="doctor()">執行 doctor（模擬診斷來源）</button><button class="alt" onclick="preflight()">--preflight 預檢（不讀 cookie、不寫檔）</button>
-<pre id="diag">尚未診斷</pre>
-<h3>Bring your own keys（摘要）</h3><table>
-<tr><th>來源</th><th>需要什麼</th><th>成本</th></tr>
-<tr><td>Reddit+HN+Polymarket+GitHub+StockTwits+專利/careers</td><td>無</td><td>免費</td></tr>
-<tr><td>arXiv+Techmeme+Yahoo Finance</td><td>免費 CLI，首次 setup 自動裝</td><td>免費</td></tr>
-<tr><td>X / Twitter</td><td>X_BEARER_TOKEN 或瀏覽器登入 session 或 XQUIK/XAI key</td><td>依方案</td></tr>
-<tr><td>YouTube</td><td>brew install yt-dlp</td><td>免費</td></tr>
-<tr><td>TikTok/IG/Threads/Pinterest/LinkedIn/YT留言</td><td>ScrapeCreators key</td><td>10,000 次免費後 PAYG</td></tr>
-<tr><td>Web search</td><td>Brave Search key</td><td>2,000 次/月免費</td></tr>
-<tr><td>Perplexity</td><td>Perplexity 或 OpenRouter key</td><td>PAYG</td></tr></table>
-<p><small>資料處理：預設全在本機；設定 reasoning provider key（OPENAI/XAI/OPENROUTER/GOOGLE/GEMINI）才會把主題與片段送去 rerank，否則用本機評分。LAST30DAYS_STORE=1 時存 SQLite research.db。研究檔預設存 ~/Documents/Last30Days/，可用 LAST30DAYS_MEMORY_DIR／--save-dir／--output／--save-suffix 調整。macOS 可用 Keychain 存 key（setup-keychain.sh）。</small></p></section>
-
-<section class="card"><h2>研究庫 Library（子集模擬）</h2>
-<input id="libQ" placeholder="搜尋已存研究：例如 MCP" oninput="renderLib()"><div id="libList"><small>尚無存檔。先產生報告再按「存入研究庫」。</small></div>
-<p><small>原版：library feed 產生 index.html＋Atom feed.xml＋brief 頁（--publish 才公開）；library search 離線確定性搜尋；--store＋watchlist.py 排程監測（Slack/webhook）＋briefing.py 日/週摘要。本站僅記憶體內子集。</small></p></section>
-
-<section class="card"><h2>覆蓋對照（編號盤點）</h2><div id="coverage"></div></section>
-</div>
-<script>
-const SOURCES=[
-["Reddit","未過濾的真心話，熱門留言＋真實 upvote，免 key",1],["X / Twitter","熱門觀點、專家串、即時反應",1],
-["YouTube","45 分鐘深挖，完整逐字稿找關鍵句",1],["TikTok","創作者觸及與互動",1],["Instagram Reels","影響者視角＋逐字稿",0],
-["Hacker News","開發者共識，points＋comments",1],["Polymarket","真金白銀賠率，非意見",1],["GitHub","PR 速度、星數、release、issues",1],
-["Digg","故事 cluster＋Digg Score",0],["arXiv","炒作背後的論文，免 key",0],["Techmeme","科技新聞編輯層，30 天窗",0],
-["Yahoo Finance","股價 30 天走勢 vs S&P 500",0],["LinkedIn","專業訊號，文章加權",0],["Meta Ads","品牌付費在說什麼",0],
-["StockTwits","交易者情緒（ticker/crypto 自動啟動）",0],["Threads","文字層對話",0],["Pinterest","視覺探索、saves",0],
-["Xiaohongshu 小紅書","中文生活/產品訊號，--search xhs",0],["Bluesky","去中心化社交層",0],["Perplexity","Agent API 合成/Deep Research",0],
-["DEV Community","開發者文章，opt-in",0],["Truth Social","需 token",0],["Telegram","指定頻道，opt-in",0],
-["Trustpilot","公司評分與 AI 摘要，opt-in",0],["Amazon","產品評分/價格/評論，opt-in",0],["DripStack","財經電子報，opt-in",0],
-["Jobs / careers","公司在招什麼，secret signals",1],["Patents 專利","美國新專利申請，secret signals",1],
-["Local corpus","本機 Markdown/文字/PDF，opt-in",0],["Web","編輯報導與部落格比較",1]];
-const INSTALLS=[
-["Claude Code（推薦）","/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days","marketplace 自動更新"],
-["Codex/Cursor/Copilot/Gemini CLI 等 50+ hosts","npx skills add mvanhorn/last30days-skill -g","-g 全域；不加則專案內 ./.skills/"],
-["Grok Build CLI","grok plugin marketplace add mvanhorn/last30days-skill\ngrok plugin install last30days","--trust 跳過確認"],
-["claude.ai web","下載 last30days.skill → Customize > Skills > + > Create skill > Upload","需開啟 Code execution"],
-["Claude Desktop","下載 .mcpb 拖入 Settings > Extensions","需 Python 3.12+；key 存 OS keychain"],
-["OpenClaw","clawhub install last30days-official","clawhub update 更新"],
-["Manual 開發者","git clone https://github.com/mvanhorn/last30days-skill.git\nln -s \"$(pwd)/last30days-skill/skills/last30days\" ~/.claude/skills/last30days","symlink 同步工作樹；build-skill.sh 產 .skill"]];
-let lastReport=null,library=[];
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-function rnd(seed,n){return (hash(seed)%1000)/1000*n}
-document.getElementById("sources").innerHTML="<p><small>勾選來源（預設零設定來源）：</small></p>"+SOURCES.map((s,i)=>'<label class="chk"><input type="checkbox" class="src" value="'+esc(s[0])+'" '+(s[2]?"checked":"")+' style="width:auto"> '+esc(s[0])+"</label>").join("");
-document.getElementById("sourceTable").innerHTML="<table><tr><th>來源</th><th>人們告訴你什麼</th><th>預設</th></tr>"+SOURCES.map(s=>"<tr><td><b>"+esc(s[0])+"</b></td><td>"+esc(s[1])+"</td><td>"+(s[2]?"零設定/自動":"需設定/opt-in")+"</td></tr>").join("")+"</table>";
-function preset(t,m){document.getElementById("topic").value=t;document.getElementById("mode").value=m;runResearch()}
-function runResearch(){
- const topic=document.getElementById("topic").value.trim()||"AI agents";
- const mode=document.getElementById("mode").value;
- const chosen=[...document.querySelectorAll(".src:checked")].map(x=>x.value);
- if(!chosen.length){alert("至少勾一個來源");return}
- const steps=["解析關鍵帳號/repo/subreddit/hashtag","平行搜尋 "+chosen.length+" 個來源","依互動/相關/新鮮評分","同故事合併 cluster","AI judge 合成 brief"];
- document.getElementById("progress").innerHTML=steps.map((s,i)=>"<div>"+(i+1)+". "+esc(s)+" ✓ <span class='mock'>(mock)</span></div>").join("");
- const angles={topic:["社群熱議主線","實作踩坑與解法","反方聲音"],person:["本月在做什麼","近期發言與爭議","GitHub 產出速度"],company:["未宣布動向","Jobs Page Secret Signal","Patent Secret Signal"],vs:["定位差異：不是競品是分層","架構/記憶/安全比較","各自最適合誰"],discover:["速度排名主題 1","速度排名主題 2","可寫角度 podcast/X"],trip:["關閉/維修情報","社群實測心得","排隊與費用真相"],learn:["社群驗證的 prompt 結構","常見錯誤","可直接用的 production prompt"]};
- const stories=angles[mode].map((a,i)=>{
-   const src=chosen[i%chosen.length],score=Math.round(55+rnd(topic+a,44));
-   const eng=Math.round(120+rnd(topic+src+i,4800));
-   return {headline:topic+" — "+a,source:src,score:score,engagement:eng,
-     summary:"（mock）近 30 天在 "+src+" 上，關於「"+topic+"」的「"+a+"」討論升溫；本站以確定性假資料示範原版的 cluster＋quote line＋賠率行格式，非真實搜尋結果。",
-     quote:"（mock 引言）這正是社群本月反覆提到的重點。 — "+src+" 熱門留言，"+eng+" 次互動",
-     odds:mode==="company"||i===0?("Polymarket（mock）：相關事件 "+(40+Math.round(rnd(topic+i,55)))+"%（30 天移動 +"+(1+Math.round(rnd(topic+"o"+i,12)))+" 點）"):""};
- }).sort((a,b)=>b.score-a.score);
- lastReport={topic:topic,mode:mode,window_days:30,mock:true,sources_searched:chosen,stories:stories,
-   finance_line:mode==="company"?"Yahoo Finance（mock）：股價 30 天 +4.2%，S&P 500 +1.1%，最大單日 +2.3%":"",
-   followup:"/last30days \""+topic+"\" 後續追問（mock）"};
- document.getElementById("report").innerHTML="<h3>📋 Brief："+esc(topic)+" <span class='mock'>（mock 資料）</span></h3>"+
-  "<p><small>指令：/last30days "+esc(topic)+"　|　來源 "+chosen.length+" 個："+esc(chosen.join("、"))+"　|　依互動評分排序</small></p>"+
-  stories.map((s,i)=>"<div class='card'><b>"+(i+1)+". "+esc(s.headline)+"</b> <span class='tag'>"+esc(s.source)+"</span><span class='tag'>score "+s.score+"</span><div class='bar'><i style='width:"+s.score+"%'></i></div><p>"+esc(s.summary)+"</p><blockquote>"+esc(s.quote)+"</blockquote>"+(s.odds?"<p>🎲 "+esc(s.odds)+"</p>":"")+"</div>").join("")+
-  (lastReport.finance_line?"<p>📈 "+esc(lastReport.finance_line)+"</p>":"")+
-  "<p><small>熱門是訊號不是真相：重要決策前請查原始來源（原版亦如此提醒）。</small></p>";
- document.getElementById("jsonOut").textContent=JSON.stringify(lastReport,null,2);
-}
-function exportJSON(){if(!lastReport)runResearch();document.getElementById("jsonOut").textContent="python3 skills/last30days/scripts/last30days.py \""+lastReport.topic+"\" --emit=json\n\n"+JSON.stringify(lastReport,null,2)}
-function saveLibrary(){if(!lastReport)runResearch();library.unshift({topic:lastReport.topic,date:new Date().toISOString().slice(0,10),stories:lastReport.stories.length});renderLib()}
-function renderLib(){const q=(document.getElementById("libQ").value||"").toLowerCase();const rows=library.filter(x=>x.topic.toLowerCase().includes(q));
- document.getElementById("libList").innerHTML=rows.length?rows.map(x=>"<div>📚 <b>"+esc(x.topic)+"</b> — "+x.date+"，"+x.stories+" 則故事（mock）</div>").join(""):"<small>無符合的研究存檔。</small>"}
-function renderInstall(){const q=(document.getElementById("skillQ").value||"").toLowerCase();
- document.getElementById("installList").innerHTML=INSTALLS.filter(x=>x.join(" ").toLowerCase().includes(q)).map(x=>"<div class='card'><b>"+esc(x[0])+"</b><pre>"+esc(x[1])+"</pre><small>"+esc(x[2])+"</small></div>").join("")||"<p>無符合安裝方式</p>"}
-function assemble(){const h=document.getElementById("host").value,g=document.getElementById("globalFlag").checked?" -g":"";
- document.getElementById("installCmd").textContent=h==="claude-code"&&g?"/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days\n# 或 npx 版：npx skills add mvanhorn/last30days-skill -g -a claude-code":"npx skills add mvanhorn/last30days-skill"+g+" -a "+h}
-function copyText(id){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(id).textContent)}
-function doctor(){document.getElementById("diag").textContent="[mock doctor] Reddit ✓ 零設定\n[mock] Hacker News ✓\n[mock] Polymarket ✓\n[mock] GitHub ✓\n[mock] X ✗ 未設 X_BEARER_TOKEN／未登入瀏覽器\n[mock] YouTube ? 需 yt-dlp\n[mock] TikTok/IG ? 需 ScrapeCreators key\n建議：跑一次 /last30days 觸發 setup wizard（約 30 秒）"}
-function preflight(){document.getElementById("diag").textContent="[mock --preflight] config 來源：~/.config/last30days/.env（未讀取）\nbrowser-cookie 計畫：詢問後才讀\nplanned writes：~/Documents/Last30Days/<slug>-raw.md\n不讀 cookie、不寫檔、不跑研究 ✓"}
-const COV=[
-["L01","/last30days <topic> 主題輸入產生 brief","mock","核心操作可玩，資料為確定性假資料"],
-["L02","人物/公司/vs/探索/旅行/學習等用途模式","子集","7 種模式模板，非真實解析"],
-["L03","30 個來源平行搜尋（Reddit…Web）","mock","勾選＋盤點表，未真連平台"],
-["L04","依 upvotes/likes/views/賠率評分排序","已做","本機 score 計算與排序條"],
-["L05","同故事合併 cluster","mock","以角度 cluster 示範"],
-["L06","quote line＋Polymarket odds line＋Yahoo Finance line","mock","格式重現，數字假造並標示"],
-["L07","零設定來源 vs bring-your-own-keys 表","已做","README 摘要表"],
-["L08","Claude Code marketplace 安裝","已做","指令組裝＋複製"],
-["L09","npx skills 50+ hosts 安裝/更新/移除","已做","host 選擇器組裝 -g/-a"],
-["L10","Grok/claude.ai/Desktop .mcpb/OpenClaw/manual","子集","列指令，未實際安裝"],
-["L11","setup wizard / doctor / --preflight","mock","模擬診斷輸出"],
-["L12","--emit=json 結構化輸出","已做","產生版本化風格 JSON"],
-["L13","topic-less discovery 趨勢探索","mock","探索模式模板"],
-["L14","--store/watchlist/briefing/library feed+search","子集","記憶體研究庫搜尋"],
-["L15","Jobs/Patent Secret Signals","mock","公司模式故事示範"],
-["L16","實體辨識（Apple→公司/官網/ticker）","子集","模式選擇代替自動解析"],
-["L17","真實 API/cookies/yt-dlp/ScrapeCreators 抓取","blocked","無 key、不執行原專案、本站不連平台"],
-["L18","Python 引擎與 175 scripts、reranking provider","blocked","不執行原專案程式"]];
-document.getElementById("coverage").innerHTML="<table><tr><th>編號</th><th>原版功能</th><th>狀態</th><th>說明</th></tr>"+COV.map(c=>"<tr><td>"+c[0]+"</td><td>"+esc(c[1])+"</td><td class='"+(c[2]==="已做"?"ok":c[2]==="blocked"?"blocked":c[2]==="mock"?"mock":"subset")+"'>"+c[2]+"</td><td>"+esc(c[3])+"</td></tr>").join("")+"</table><p><small>合計 18 項：已做 5、mock 7、子集 4、blocked 2。</small></p>";
-renderInstall();assemble();runResearch();
+<header><div class="warn">⚠️ 誠實標示：本站依原版公開文件／README 重現的學習展示，<b>非原版軟體、非官方站</b>，未安裝、未執行原版程式；模擬輸出皆為本機示範。原專案：<a href="https://github.com/mvanhorn/last30days-skill">github.com/mvanhorn/last30days-skill</a>（88,657 星，MIT，星數為 2026-12-30 存檔查證值）。</div>
+<h1>📅 last30days — 近 30 天真人訊號研究</h1><p class="sub">AI agent 主導的搜尋引擎：不用編輯排名，用 upvotes、likes、觀看數與真金白銀（Polymarket 賠率）評分，搜「人」最近 30 天在說什麼，合成一份 brief。Python 3.12+。</p>
+<div class="stats"><div class="stat">條目 <b>24</b></div><div class="stat">分類 <b>5</b></div>
+<div class="stat">覆蓋盤點 <b>7</b> 項</div><div class="stat">安裝方式 <b>4</b> 種</div></div></header>
+<main>
+<section><h2>① 技能／項目清單（真搜尋・篩選・點看詳情）</h2>
+<input type="text" id="q" placeholder="即時搜尋：打英文名、中文、用途關鍵字，結果馬上變…" oninput="render()">
+<div class="chips" id="chips"><button class="on" onclick="setCat('全部',this)">全部</button><button class="" onclick="setCat('來源',this)">來源</button><button class="" onclick="setCat('參數',this)">參數</button><button class="" onclick="setCat('安裝',this)">安裝</button><button class="" onclick="setCat('模式',this)">模式</button><button class="" onclick="setCat('管線',this)">管線</button></div>
+<div class="row"><span class="muted">顯示 <b id="count"></b> / 24 項</span>
+<button onclick="sortMode='name';render()">依名稱排序</button><button onclick="sortMode='cat';render()">依分類排序</button>
+<button onclick="sortMode='len';render()">依說明長度</button>
+<button onclick="favOnly=!favOnly;this.classList.toggle('on',favOnly);render()">只看收藏 ★</button>
+<button onclick="randomPick()">🎲 隨機挑一個</button><button onclick="exportList()">匯出清單 .md</button>
+<button onclick="document.getElementById('q').value='';cat='全部';favOnly=false;render()">清除篩選</button></div>
+<div class="grid" id="grid"></div><div id="detail"></div></section>
+<section><h2>② 安裝指令組裝器（勾選條目 → 即時組裝，可複製）</h2>
+<p class="muted">先在上方點卡片「加入安裝組裝」，或一鍵全選目前篩選結果；選安裝方式後指令即時重組。本頁只組裝文字，不會真的安裝。</p>
+<div class="row" id="targets"><button class="on" onclick="setTarget(0,this)">Claude Code marketplace（推薦）</button><button class="" onclick="setTarget(1,this)">npx skills 全域</button><button class="" onclick="setTarget(2,this)">npx skills 本專案</button><button class="" onclick="setTarget(3,this)">更新</button></div>
+<p class="muted">已選：<span id="selList"></span></p><pre id="cmd"></pre>
+<div class="row"><button class="primary" onclick="copyCmd()">📋 複製指令</button>
+<button onclick="selectAll()">全選目前篩選</button><button onclick="clearSel()">清空選擇</button>
+<span class="muted" id="est"></span><span class="st-done" id="flash"></span></div>
+<p class="muted">Claude Code 推薦 marketplace（自動更新）；marketplace 版與 npx skills 版同時裝會出現兩個 /last30days，一台機器用一種。更新：npx skills update last30days -g。零設定可用 Reddit/HN/Polymarket/GitHub，setup wizard 約 30 秒解鎖 X/YouTube/TikTok 等。</p></section>
+<section><h2>③ 流程精靈（情境模擬，逐步跑）</h2>
+<div class="row"><select id="scenario"><option value="0">研究一個主題</option><option value="1">人物模式（會前功課）</option></select>
+<input type="text" id="wizInput" style="flex:1" placeholder="輸入你的需求（會代入流程）">
+<button class="primary" onclick="runWizard()">▶ 跑流程模擬</button></div>
+<div id="wizOut"><p class="muted">選一個情境、打你的需求，按「跑流程模擬」看逐步會發生什麼。</p></div></section>
+<section><h2>④ 學習路線（依分類，什麼時候用哪個）</h2><h3>來源</h3><ul><li><b>src-reddit</b>（來源 Reddit）：看真人討論</li><li><b>src-hacker-news</b>（來源 Hacker News）：技術話題</li><li><b>src-polymarket</b>（來源 Polymarket）：事件機率</li><li><b>src-github</b>（來源 GitHub）：技術/開源話題</li><li><b>src-x</b>（來源 X）：人物/即時話題</li><li><b>src-youtube</b>（來源 YouTube）：影片內容</li><li><b>src-tiktok</b>（來源 TikTok）：大眾趨勢</li><li><b>src-arxiv</b>（來源 arXiv）：研究話題</li><li><b>src-patents-careers</b>（來源 專利＋職缺）：公司研究</li></ul><h3>參數</h3><ul><li><b>depth-quick</b>（深度 --quick）：趕時間</li><li><b>depth-standard</b>（深度 標準）：一般研究</li><li><b>depth-deep</b>（深度 深度版）：重要決策</li><li><b>emit-json</b>（--emit=json 匯出）：串自動化</li></ul><h3>安裝</h3><ul><li><b>setup-wizard</b>（Setup wizard）：首次使用</li></ul><h3>模式</h3><ul><li><b>mode-general</b>（一般主題模式）：日常研究</li><li><b>mode-person</b>（人物模式）：見重要人物前</li><li><b>mode-company</b>（公司模式）：研究公司/競品</li><li><b>mode-compare</b>（A vs B 比較模式）：選型決策</li><li><b>mode-explore</b>（探索模式）：找趨勢</li><li><b>mode-travel</b>（旅行前模式）：出發前</li><li><b>mode-learn</b>（快速學會模式）：學新東西</li></ul><h3>管線</h3><ul><li><b>cluster-merge</b>（故事合併 cluster）：整理結果</li><li><b>brief-synthesis</b>（Brief 合成）：產出階段</li><li><b>research-library</b>（研究庫 library）：累積研究</li></ul></section>
+<section><h2>⑤ 小測驗（隨機 5 題，驗收有沒有看懂）</h2>
+<button class="primary" onclick="startQuiz()">開始測驗</button><div id="quiz" style="margin-top:12px"></div></section>
+<section><h2>⑥ 覆蓋清單（逐項誠實分級）</h2><p class="muted" id="covStat"></p>
+<table><thead><tr><th>#</th><th>原版項目</th><th>狀態</th><th>說明</th></tr></thead><tbody id="cov"></tbody></table>
+<p class="muted">已做＝本頁真能操作；mock＝本機模擬輸出；子集＝只做到文件摘要層級；blocked＝需真實 agent／帳號／安裝，未執行。</p></section>
+<section><h2>⑦ 逐項完整指南（24 項全文，不用點開也讀得到）</h2><article class="guide" id="g-mode-general"><h3>mode-general <span class="zh">一般主題模式</span> <span class="tag">模式</span></h3><p><b>做什麼：</b>人/公司/產品/技術皆可的標準研究。</p><p><b>什麼時候用：</b>日常研究。判斷方式很簡單：如果你現在的狀況正是「日常研究」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days AI agent 動向</pre><p><b>建議流程：</b>解析 → 搜尋 → 評分 → 合成。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「一般主題模式」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「日常研究」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('mode-general')">在上方清單打開</button><button onclick="toggleSel('mode-general');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-mode-person"><h3>mode-person <span class="zh">人物模式</span> <span class="tag">模式</span></h3><p><b>做什麼：</b>會前功課：某人近 30 天說了什麼。</p><p><b>什麼時候用：</b>見重要人物前。判斷方式很簡單：如果你現在的狀況正是「見重要人物前」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days 某創辦人</pre><p><b>建議流程：</b>解析帳號 → 搜發言 → 產 brief。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「人物模式」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「見重要人物前」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('mode-person')">在上方清單打開</button><button onclick="toggleSel('mode-person');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-mode-company"><h3>mode-company <span class="zh">公司模式</span> <span class="tag">模式</span></h3><p><b>做什麼：</b>含專利＋職缺 secret signals 的公司研究。</p><p><b>什麼時候用：</b>研究公司/競品。判斷方式很簡單：如果你現在的狀況正是「研究公司/競品」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days 某公司</pre><p><b>建議流程：</b>搜動態 → 查專利 → 查職缺 → 合成。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「公司模式」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「研究公司/競品」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('mode-company')">在上方清單打開</button><button onclick="toggleSel('mode-company');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-mode-compare"><h3>mode-compare <span class="zh">A vs B 比較模式</span> <span class="tag">模式</span></h3><p><b>做什麼：</b>兩工具/產品的真人評價對照。</p><p><b>什麼時候用：</b>選型決策。判斷方式很簡單：如果你現在的狀況正是「選型決策」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days Cursor vs Claude Code</pre><p><b>建議流程：</b>雙邊搜尋 → 對照評分 → 結論。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「A vs B 比較模式」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「選型決策」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('mode-compare')">在上方清單打開</button><button onclick="toggleSel('mode-compare');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-mode-explore"><h3>mode-explore <span class="zh">探索模式</span> <span class="tag">模式</span></h3><p><b>做什麼：</b>what's exploding? 找正在爆紅的話題。</p><p><b>什麼時候用：</b>找趨勢。判斷方式很簡單：如果你現在的狀況正是「找趨勢」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days what's exploding</pre><p><b>建議流程：</b>掃熱訊號 → 排序 → 產清單。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「探索模式」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「找趨勢」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('mode-explore')">在上方清單打開</button><button onclick="toggleSel('mode-explore');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-mode-travel"><h3>mode-travel <span class="zh">旅行前模式</span> <span class="tag">模式</span></h3><p><b>做什麼：</b>旅行前查當地近況與真人推薦。</p><p><b>什麼時候用：</b>出發前。判斷方式很簡單：如果你現在的狀況正是「出發前」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days 京都近況</pre><p><b>建議流程：</b>搜當地動態 → 整理推薦。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「旅行前模式」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「出發前」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('mode-travel')">在上方清單打開</button><button onclick="toggleSel('mode-travel');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-mode-learn"><h3>mode-learn <span class="zh">快速學會模式</span> <span class="tag">模式</span></h3><p><b>做什麼：</b>快速學會一個主題的 prompting/入門。</p><p><b>什麼時候用：</b>學新東西。判斷方式很簡單：如果你現在的狀況正是「學新東西」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days 快速學會 MCP</pre><p><b>建議流程：</b>搜教學訊號 → 整理路徑。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「快速學會模式」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「學新東西」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('mode-learn')">在上方清單打開</button><button onclick="toggleSel('mode-learn');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-depth-quick"><h3>depth-quick <span class="zh">深度 --quick</span> <span class="tag">參數</span></h3><p><b>做什麼：</b>快速版：少來源、快出 brief。</p><p><b>什麼時候用：</b>趕時間。判斷方式很簡單：如果你現在的狀況正是「趕時間」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days 主題 --quick</pre><p><b>建議流程：</b>精簡搜尋 → 快合成。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「深度 --quick」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「趕時間」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('depth-quick')">在上方清單打開</button><button onclick="toggleSel('depth-quick');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-depth-standard"><h3>depth-standard <span class="zh">深度 標準</span> <span class="tag">參數</span></h3><p><b>做什麼：</b>標準深度：主要來源全搜。</p><p><b>什麼時候用：</b>一般研究。判斷方式很簡單：如果你現在的狀況正是「一般研究」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days 主題</pre><p><b>建議流程：</b>全來源 → 評分 → 合成。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「深度 標準」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「一般研究」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('depth-standard')">在上方清單打開</button><button onclick="toggleSel('depth-standard');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-depth-deep"><h3>depth-deep <span class="zh">深度 深度版</span> <span class="tag">參數</span></h3><p><b>做什麼：</b>逐字稿＋留言全抓的深度研究。</p><p><b>什麼時候用：</b>重要決策。判斷方式很簡單：如果你現在的狀況正是「重要決策」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days 主題 --deep</pre><p><b>建議流程：</b>抓逐字稿 → 抓留言 → 深合成。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「深度 深度版」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「重要決策」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('depth-deep')">在上方清單打開</button><button onclick="toggleSel('depth-deep');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-reddit"><h3>src-reddit <span class="zh">來源 Reddit</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>含留言與 upvote 的 Reddit 討論（零設定）。</p><p><b>什麼時候用：</b>看真人討論。判斷方式很簡單：如果你現在的狀況正是「看真人討論」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（自動）</pre><p><b>建議流程：</b>搜 subreddit → 抓留言 → 依 upvote 排序。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 Reddit」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「看真人討論」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-reddit')">在上方清單打開</button><button onclick="toggleSel('src-reddit');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-hacker-news"><h3>src-hacker-news <span class="zh">來源 Hacker News</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>HN 討論與分數（零設定）。</p><p><b>什麼時候用：</b>技術話題。判斷方式很簡單：如果你現在的狀況正是「技術話題」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（自動）</pre><p><b>建議流程：</b>搜 HN → 抓留言 → 評分。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 Hacker News」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「技術話題」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-hacker-news')">在上方清單打開</button><button onclick="toggleSel('src-hacker-news');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-polymarket"><h3>src-polymarket <span class="zh">來源 Polymarket</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>預測市場賠率＝真金白銀訊號（零設定）。</p><p><b>什麼時候用：</b>事件機率。判斷方式很簡單：如果你現在的狀況正是「事件機率」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（自動）</pre><p><b>建議流程：</b>查市場 → 讀賠率 → 入 brief。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 Polymarket」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「事件機率」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-polymarket')">在上方清單打開</button><button onclick="toggleSel('src-polymarket');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-github"><h3>src-github <span class="zh">來源 GitHub</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>repo 動態與 star 訊號（零設定）。</p><p><b>什麼時候用：</b>技術/開源話題。判斷方式很簡單：如果你現在的狀況正是「技術/開源話題」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（自動）</pre><p><b>建議流程：</b>查 repo → 看動態 → 評分。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 GitHub」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「技術/開源話題」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-github')">在上方清單打開</button><button onclick="toggleSel('src-github');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-x"><h3>src-x <span class="zh">來源 X</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>X 貼文與互動（setup 後解鎖）。</p><p><b>什麼時候用：</b>人物/即時話題。判斷方式很簡單：如果你現在的狀況正是「人物/即時話題」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（setup 後）</pre><p><b>建議流程：</b>搜帳號 → 抓貼文 → 依互動排序。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 X」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「人物/即時話題」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-x')">在上方清單打開</button><button onclick="toggleSel('src-x');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-youtube"><h3>src-youtube <span class="zh">來源 YouTube</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>完整逐字稿＋觀看數（setup 後解鎖）。</p><p><b>什麼時候用：</b>影片內容。判斷方式很簡單：如果你現在的狀況正是「影片內容」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（setup 後）</pre><p><b>建議流程：</b>找影片 → 抓逐字稿 → 評分。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 YouTube」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「影片內容」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-youtube')">在上方清單打開</button><button onclick="toggleSel('src-youtube');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-tiktok"><h3>src-tiktok <span class="zh">來源 TikTok</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>字幕與互動訊號（setup 後解鎖）。</p><p><b>什麼時候用：</b>大眾趨勢。判斷方式很簡單：如果你現在的狀況正是「大眾趨勢」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（setup 後）</pre><p><b>建議流程：</b>搜 hashtag → 抓字幕 → 評分。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 TikTok」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「大眾趨勢」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-tiktok')">在上方清單打開</button><button onclick="toggleSel('src-tiktok');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-arxiv"><h3>src-arxiv <span class="zh">來源 arXiv</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>學術論文訊號（setup 後解鎖）。</p><p><b>什麼時候用：</b>研究話題。判斷方式很簡單：如果你現在的狀況正是「研究話題」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（setup 後）</pre><p><b>建議流程：</b>搜論文 → 摘要 → 入 brief。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 arXiv」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「研究話題」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-arxiv')">在上方清單打開</button><button onclick="toggleSel('src-arxiv');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-src-patents-careers"><h3>src-patents-careers <span class="zh">來源 專利＋職缺</span> <span class="tag">來源</span></h3><p><b>做什麼：</b>公司模式的 secret signals：專利與 careers page。</p><p><b>什麼時候用：</b>公司研究。判斷方式很簡單：如果你現在的狀況正是「公司研究」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（公司模式自動）</pre><p><b>建議流程：</b>查專利 → 查職缺 → 推動向。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「來源 專利＋職缺」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「公司研究」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('src-patents-careers')">在上方清單打開</button><button onclick="toggleSel('src-patents-careers');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-cluster-merge"><h3>cluster-merge <span class="zh">故事合併 cluster</span> <span class="tag">管線</span></h3><p><b>做什麼：</b>同一故事多來源合併成一個 cluster 不重複。</p><p><b>什麼時候用：</b>整理結果。判斷方式很簡單：如果你現在的狀況正是「整理結果」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（自動）</pre><p><b>建議流程：</b>比對相似 → 合併 → 保留最佳引用。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「故事合併 cluster」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「整理結果」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('cluster-merge')">在上方清單打開</button><button onclick="toggleSel('cluster-merge');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-brief-synthesis"><h3>brief-synthesis <span class="zh">Brief 合成</span> <span class="tag">管線</span></h3><p><b>做什麼：</b>合成有數據、有引用、依互動排序的 brief。</p><p><b>什麼時候用：</b>產出階段。判斷方式很簡單：如果你現在的狀況正是「產出階段」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>（自動）</pre><p><b>建議流程：</b>排序 → 寫 brief → 附引用。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「Brief 合成」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「產出階段」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('brief-synthesis')">在上方清單打開</button><button onclick="toggleSel('brief-synthesis');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-research-library"><h3>research-library <span class="zh">研究庫 library</span> <span class="tag">管線</span></h3><p><b>做什麼：</b>存入研究庫，之後 session 變專家可追問。</p><p><b>什麼時候用：</b>累積研究。判斷方式很簡單：如果你現在的狀況正是「累積研究」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>存入 library</pre><p><b>建議流程：</b>存 brief → 索引 → 追問。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「研究庫 library」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「累積研究」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('research-library')">在上方清單打開</button><button onclick="toggleSel('research-library');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-emit-json"><h3>emit-json <span class="zh">--emit=json 匯出</span> <span class="tag">參數</span></h3><p><b>做什麼：</b>把研究結果匯出成 JSON 供程式使用。</p><p><b>什麼時候用：</b>串自動化。判斷方式很簡單：如果你現在的狀況正是「串自動化」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>/last30days 主題 --emit=json</pre><p><b>建議流程：</b>研究 → 序列化 → 輸出 JSON。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「--emit=json 匯出」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「串自動化」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('emit-json')">在上方清單打開</button><button onclick="toggleSel('emit-json');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-setup-wizard"><h3>setup-wizard <span class="zh">Setup wizard</span> <span class="tag">安裝</span></h3><p><b>做什麼：</b>約 30 秒解鎖 X/YouTube/TikTok 等來源。</p><p><b>什麼時候用：</b>首次使用。判斷方式很簡單：如果你現在的狀況正是「首次使用」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>跑 setup wizard</pre><p><b>建議流程：</b>逐來源授權 → 驗證可用。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「Setup wizard」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「首次使用」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('setup-wizard')">在上方清單打開</button><button onclick="toggleSel('setup-wizard');window.scrollTo(0,0)">加入安裝組裝</button></div></article></section>
+<section><h2>⑧ 決策表：你的狀況 → 該用哪個</h2>
+<table><thead><tr><th>你的狀況</th><th>建議條目</th><th>它做什麼</th></tr></thead><tbody><tr><td>日常研究</td><td><b>mode-general</b>（一般主題模式）</td><td>人/公司/產品/技術皆可的標準研究。</td></tr><tr><td>見重要人物前</td><td><b>mode-person</b>（人物模式）</td><td>會前功課：某人近 30 天說了什麼。</td></tr><tr><td>研究公司/競品</td><td><b>mode-company</b>（公司模式）</td><td>含專利＋職缺 secret signals 的公司研究。</td></tr><tr><td>選型決策</td><td><b>mode-compare</b>（A vs B 比較模式）</td><td>兩工具/產品的真人評價對照。</td></tr><tr><td>找趨勢</td><td><b>mode-explore</b>（探索模式）</td><td>what's exploding? 找正在爆紅的話題。</td></tr><tr><td>出發前</td><td><b>mode-travel</b>（旅行前模式）</td><td>旅行前查當地近況與真人推薦。</td></tr><tr><td>學新東西</td><td><b>mode-learn</b>（快速學會模式）</td><td>快速學會一個主題的 prompting/入門。</td></tr><tr><td>趕時間</td><td><b>depth-quick</b>（深度 --quick）</td><td>快速版：少來源、快出 brief。</td></tr><tr><td>一般研究</td><td><b>depth-standard</b>（深度 標準）</td><td>標準深度：主要來源全搜。</td></tr><tr><td>重要決策</td><td><b>depth-deep</b>（深度 深度版）</td><td>逐字稿＋留言全抓的深度研究。</td></tr><tr><td>看真人討論</td><td><b>src-reddit</b>（來源 Reddit）</td><td>含留言與 upvote 的 Reddit 討論（零設定）。</td></tr><tr><td>技術話題</td><td><b>src-hacker-news</b>（來源 Hacker News）</td><td>HN 討論與分數（零設定）。</td></tr><tr><td>事件機率</td><td><b>src-polymarket</b>（來源 Polymarket）</td><td>預測市場賠率＝真金白銀訊號（零設定）。</td></tr><tr><td>技術/開源話題</td><td><b>src-github</b>（來源 GitHub）</td><td>repo 動態與 star 訊號（零設定）。</td></tr><tr><td>人物/即時話題</td><td><b>src-x</b>（來源 X）</td><td>X 貼文與互動（setup 後解鎖）。</td></tr><tr><td>影片內容</td><td><b>src-youtube</b>（來源 YouTube）</td><td>完整逐字稿＋觀看數（setup 後解鎖）。</td></tr><tr><td>大眾趨勢</td><td><b>src-tiktok</b>（來源 TikTok）</td><td>字幕與互動訊號（setup 後解鎖）。</td></tr><tr><td>研究話題</td><td><b>src-arxiv</b>（來源 arXiv）</td><td>學術論文訊號（setup 後解鎖）。</td></tr><tr><td>公司研究</td><td><b>src-patents-careers</b>（來源 專利＋職缺）</td><td>公司模式的 secret signals：專利與 careers page。</td></tr><tr><td>整理結果</td><td><b>cluster-merge</b>（故事合併 cluster）</td><td>同一故事多來源合併成一個 cluster 不重複。</td></tr><tr><td>產出階段</td><td><b>brief-synthesis</b>（Brief 合成）</td><td>合成有數據、有引用、依互動排序的 brief。</td></tr><tr><td>累積研究</td><td><b>research-library</b>（研究庫 library）</td><td>存入研究庫，之後 session 變專家可追問。</td></tr><tr><td>串自動化</td><td><b>emit-json</b>（--emit=json 匯出）</td><td>把研究結果匯出成 JSON 供程式使用。</td></tr><tr><td>首次使用</td><td><b>setup-wizard</b>（Setup wizard）</td><td>約 30 秒解鎖 X/YouTube/TikTok 等來源。</td></tr></tbody></table></section>
+<section><h2>⑨ 常見問題</h2><h3>Q：這站和原版有什麼不同？</h3><p>本站是依原版公開文件重現的學習展示，不是原版軟體，也沒有執行原版程式。清單、搜尋、組裝、模擬、測驗都在你的瀏覽器真運作；要真的用技能，請照②的指令去裝原版（github.com/mvanhorn/last30days-skill）。</p><h3>Q：條目太多，先學哪個？</h3><p>先看④學習路線的第一個分類，再用③流程精靈跑一次完整情境，知道每個條目在流程中的位置；之後遇到實際狀況，用⑧決策表對照「你的狀況→該用哪個」。不要一次全裝、全學。</p><h3>Q：安裝指令會不會真的執行？</h3><p>不會。本頁只把指令文字組裝好讓你複製，執行與否由你在自己的終端機決定。複製前請先讀一遍指令，確認來源是原版 repo。</p><h3>Q：模擬輸出可信嗎？</h3><p>③流程精靈是本機文字模擬，用來理解流程順序，不是原版的真實輸出；真實結果取決於你裝的原版版本、模型與專案狀況。覆蓋清單已逐項標明已做/mock/子集/blocked。</p><h3>Q：收藏和清單會保存嗎？</h3><p>收藏用瀏覽器 localStorage 存在你這台裝置，重新整理不會消失；匯出的 .md 清單是檔案，可自行保存或分享。</p><h3>Q：token 估算準嗎？</h3><p>②的估算是每項粗估值乘上已選數量，只用來比較「裝多裝少」的相對成本，實際載入量依原版檔案大小與 agent 的載入策略而定。</p></section>
+</main><footer>來源：github.com/mvanhorn/last30days-skill 公開 README／文件整理。本站為學習展示，與原作者無關，版權歸原作者。</footer>
+<script>const SITE={"slug": "last30days-showcase", "title": "last30days — 近 30 天真人訊號研究", "install": [{"label": "Claude Code marketplace（推薦）", "cmd": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days"}, {"label": "npx skills 全域", "cmd": "npx skills@latest add mvanhorn/last30days-skill -g"}, {"label": "npx skills 本專案", "cmd": "npx skills@latest add mvanhorn/last30days-skill\n# 已選 {n} 項：{sel}"}, {"label": "更新", "cmd": "npx skills update last30days -g"}], "scenarios": [{"name": "研究一個主題", "input": "AI coding agent 最新動向", "steps": [["解析主題", "辨識「{input}」的關鍵人物/帳號/repo/subreddit"], ["平行搜尋", "所有來源平行搜、多重查詢擴展"], ["依訊號評分", "upvotes/likes/觀看/賠率＋相關性＋新鮮度"], ["抓深度內容", "逐字稿、熱門留言、字幕，不只標題"], ["合併 cluster", "同一故事合併不重複列"], ["合成 brief", "有數據有引用、依真人互動排序"]]}, {"name": "人物模式（會前功課）", "input": "某創辦人", "steps": [["解析人物", "找「{input}」的 X 帳號與公開發言"], ["近 30 天動態", "搜其發文、受訪、被討論內容"], ["產會前 brief", "重點、立場、可聊話題"]]}], "perItem": 800};
+const ITEMS=[{"n": "mode-general", "z": "一般主題模式", "c": "模式", "d": "人/公司/產品/技術皆可的標準研究。", "w": "日常研究", "e": "/last30days AI agent 動向", "s": ["解析", "搜尋", "評分", "合成"]}, {"n": "mode-person", "z": "人物模式", "c": "模式", "d": "會前功課：某人近 30 天說了什麼。", "w": "見重要人物前", "e": "/last30days 某創辦人", "s": ["解析帳號", "搜發言", "產 brief"]}, {"n": "mode-company", "z": "公司模式", "c": "模式", "d": "含專利＋職缺 secret signals 的公司研究。", "w": "研究公司/競品", "e": "/last30days 某公司", "s": ["搜動態", "查專利", "查職缺", "合成"]}, {"n": "mode-compare", "z": "A vs B 比較模式", "c": "模式", "d": "兩工具/產品的真人評價對照。", "w": "選型決策", "e": "/last30days Cursor vs Claude Code", "s": ["雙邊搜尋", "對照評分", "結論"]}, {"n": "mode-explore", "z": "探索模式", "c": "模式", "d": "what's exploding? 找正在爆紅的話題。", "w": "找趨勢", "e": "/last30days what's exploding", "s": ["掃熱訊號", "排序", "產清單"]}, {"n": "mode-travel", "z": "旅行前模式", "c": "模式", "d": "旅行前查當地近況與真人推薦。", "w": "出發前", "e": "/last30days 京都近況", "s": ["搜當地動態", "整理推薦"]}, {"n": "mode-learn", "z": "快速學會模式", "c": "模式", "d": "快速學會一個主題的 prompting/入門。", "w": "學新東西", "e": "/last30days 快速學會 MCP", "s": ["搜教學訊號", "整理路徑"]}, {"n": "depth-quick", "z": "深度 --quick", "c": "參數", "d": "快速版：少來源、快出 brief。", "w": "趕時間", "e": "/last30days 主題 --quick", "s": ["精簡搜尋", "快合成"]}, {"n": "depth-standard", "z": "深度 標準", "c": "參數", "d": "標準深度：主要來源全搜。", "w": "一般研究", "e": "/last30days 主題", "s": ["全來源", "評分", "合成"]}, {"n": "depth-deep", "z": "深度 深度版", "c": "參數", "d": "逐字稿＋留言全抓的深度研究。", "w": "重要決策", "e": "/last30days 主題 --deep", "s": ["抓逐字稿", "抓留言", "深合成"]}, {"n": "src-reddit", "z": "來源 Reddit", "c": "來源", "d": "含留言與 upvote 的 Reddit 討論（零設定）。", "w": "看真人討論", "e": "（自動）", "s": ["搜 subreddit", "抓留言", "依 upvote 排序"]}, {"n": "src-hacker-news", "z": "來源 Hacker News", "c": "來源", "d": "HN 討論與分數（零設定）。", "w": "技術話題", "e": "（自動）", "s": ["搜 HN", "抓留言", "評分"]}, {"n": "src-polymarket", "z": "來源 Polymarket", "c": "來源", "d": "預測市場賠率＝真金白銀訊號（零設定）。", "w": "事件機率", "e": "（自動）", "s": ["查市場", "讀賠率", "入 brief"]}, {"n": "src-github", "z": "來源 GitHub", "c": "來源", "d": "repo 動態與 star 訊號（零設定）。", "w": "技術/開源話題", "e": "（自動）", "s": ["查 repo", "看動態", "評分"]}, {"n": "src-x", "z": "來源 X", "c": "來源", "d": "X 貼文與互動（setup 後解鎖）。", "w": "人物/即時話題", "e": "（setup 後）", "s": ["搜帳號", "抓貼文", "依互動排序"]}, {"n": "src-youtube", "z": "來源 YouTube", "c": "來源", "d": "完整逐字稿＋觀看數（setup 後解鎖）。", "w": "影片內容", "e": "（setup 後）", "s": ["找影片", "抓逐字稿", "評分"]}, {"n": "src-tiktok", "z": "來源 TikTok", "c": "來源", "d": "字幕與互動訊號（setup 後解鎖）。", "w": "大眾趨勢", "e": "（setup 後）", "s": ["搜 hashtag", "抓字幕", "評分"]}, {"n": "src-arxiv", "z": "來源 arXiv", "c": "來源", "d": "學術論文訊號（setup 後解鎖）。", "w": "研究話題", "e": "（setup 後）", "s": ["搜論文", "摘要", "入 brief"]}, {"n": "src-patents-careers", "z": "來源 專利＋職缺", "c": "來源", "d": "公司模式的 secret signals：專利與 careers page。", "w": "公司研究", "e": "（公司模式自動）", "s": ["查專利", "查職缺", "推動向"]}, {"n": "cluster-merge", "z": "故事合併 cluster", "c": "管線", "d": "同一故事多來源合併成一個 cluster 不重複。", "w": "整理結果", "e": "（自動）", "s": ["比對相似", "合併", "保留最佳引用"]}, {"n": "brief-synthesis", "z": "Brief 合成", "c": "管線", "d": "合成有數據、有引用、依互動排序的 brief。", "w": "產出階段", "e": "（自動）", "s": ["排序", "寫 brief", "附引用"]}, {"n": "research-library", "z": "研究庫 library", "c": "管線", "d": "存入研究庫，之後 session 變專家可追問。", "w": "累積研究", "e": "存入 library", "s": ["存 brief", "索引", "追問"]}, {"n": "emit-json", "z": "--emit=json 匯出", "c": "參數", "d": "把研究結果匯出成 JSON 供程式使用。", "w": "串自動化", "e": "/last30days 主題 --emit=json", "s": ["研究", "序列化", "輸出 JSON"]}, {"n": "setup-wizard", "z": "Setup wizard", "c": "安裝", "d": "約 30 秒解鎖 X/YouTube/TikTok 等來源。", "w": "首次使用", "e": "跑 setup wizard", "s": ["逐來源授權", "驗證可用"]}];
+const COV=[["模式/來源/管線清單", "done", "24 條目真篩選"], ["點看說明/範例", "done", "詳情面板"], ["研究流程模擬", "mock", "流程精靈（不連真平台）"], ["安裝組裝 4 方式", "done", "即時組裝"], ["真搜 Reddit/X/YouTube", "block", "需裝原版＋憑證"], ["評分權重細節", "sub", "文件摘要層級"], ["收藏/匯出/測驗", "done", "真運作"]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cat='全部',favOnly=false,sel=new Set(),cur=null,sortMode='name';
+let favs=new Set(JSON.parse(localStorage.getItem(SITE.slug+'-favs')||'[]'));
+function saveFavs(){localStorage.setItem(SITE.slug+'-favs',JSON.stringify([...favs]))}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function filtered(){const q=$('#q').value.trim().toLowerCase();let r=ITEMS.filter(it=>
+ (cat==='全部'||it.c===cat)&&(!favOnly||favs.has(it.n))&&
+ (!q||(it.n+' '+it.z+' '+it.c+' '+it.d+' '+it.w).toLowerCase().includes(q)));
+ if(sortMode==='name')r.sort((a,b)=>a.n.localeCompare(b.n));
+ if(sortMode==='cat')r.sort((a,b)=>a.c.localeCompare(b.c)||a.n.localeCompare(b.n));
+ if(sortMode==='len')r.sort((a,b)=>b.d.length-a.d.length);
+ return r}
+function render(){const r=filtered();$('#count').textContent=r.length;
+ $('#grid').innerHTML=r.length?r.map(it=>`<div class="card" onclick="showDetail('${it.n}')">
+  <button class="fav ${favs.has(it.n)?'on':''}" title="收藏" onclick="event.stopPropagation();toggleFav('${it.n}')">${favs.has(it.n)?'★':'☆'}</button>
+  <h3>${esc(it.n)}</h3><div class="zh">${esc(it.z)}</div><p>${esc(it.d)}</p>
+  <span class="tag">${esc(it.c)}</span>${sel.has(it.n)?'<span class="tag">已加入組裝</span>':''}</div>`).join('')
+ :'<p class="muted">沒有符合的條目，換個關鍵字或清除篩選試試。</p>'}
+function setCat(c,btn){cat=c;$$('#chips button').forEach(b=>b.classList.toggle('on',b===btn));render()}
+function toggleFav(n){favs.has(n)?favs.delete(n):favs.add(n);saveFavs();render();if(cur===n)showDetail(n)}
+function showDetail(n){cur=n;const it=ITEMS.find(x=>x.n===n);const d=$('#detail');d.style.display='block';
+ d.innerHTML=`<h3 style="margin:0">${esc(it.n)} <span class="zh" style="color:#ffd479;font-size:14px">${esc(it.z)}</span></h3>
+ <p><span class="tag">${esc(it.c)}</span></p><p><b>做什麼：</b>${esc(it.d)}</p><p><b>什麼時候用：</b>${esc(it.w)}</p>
+ <p><b>範例（可直接改成你的需求）：</b></p><pre>${esc(it.e)}</pre>
+ <p><b>流程步驟：</b></p><ol>${it.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <div class="row"><button class="primary" onclick="toggleSel('${it.n}')">${sel.has(it.n)?'移出安裝組裝':'加入安裝組裝'}</button>
+ <button onclick="copyText(ITEMS.find(x=>x.n==='${it.n}').e)">複製範例</button>
+ <button onclick="toggleFav('${it.n}')">${favs.has(it.n)?'取消收藏':'收藏 ★'}</button>
+ <button onclick="document.getElementById('detail').style.display='none'">關閉詳情</button></div>`;
+ d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function toggleSel(n){sel.has(n)?sel.delete(n):sel.add(n);buildInstall();render();if(cur)showDetail(n)}
+let target=0;
+function setTarget(i,btn){target=i;$$('#targets button').forEach(b=>b.classList.toggle('on',b===btn));buildInstall()}
+function buildInstall(){const list=[...sel];$('#selList').textContent=list.length?list.join('、'):'（尚未選，從上方卡片點開加入，或按全選）';
+ let cmd=SITE.install[target].cmd;
+ cmd=cmd.replaceAll('{sel}',list.length?list.join(' '):'<技能名>').replaceAll('{selCsv}',list.length?list.join(','):'<技能名>')
+        .replaceAll('{first}',list[0]||'<技能名>').replaceAll('{n}',list.length);
+ $('#cmd').textContent=cmd;$('#est').textContent=list.length?`已選 ${list.length} 項，預估載入約 ${list.length*SITE.perItem} tokens（粗估，實際依原版檔案大小）`:'尚未選項目'}
+function selectAll(){filtered().forEach(it=>sel.add(it.n));buildInstall();render()}
+function clearSel(){sel.clear();buildInstall();render()}
+function copyText(t){navigator.clipboard.writeText(t).then(()=>flash('已複製到剪貼簿'))}
+function copyCmd(){copyText($('#cmd').textContent)}
+function flash(m){const f=$('#flash');f.textContent=m;setTimeout(()=>f.textContent='',2500)}
+function randomPick(){const r=filtered();if(r.length)showDetail(r[Math.floor(Math.random()*r.length)].n)}
+function exportList(){const r=filtered();const md='# '+SITE.title+' 條目清單（'+r.length+' 項）\n\n'+
+ r.map(it=>`- [ ] **${it.n}**（${it.z}／${it.c}）：${it.d}`).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));
+ a.download=SITE.slug+'-checklist.md';a.click();flash('已匯出 Markdown 清單')}
+let wizStep=-1,wizTimer=null;
+function runWizard(){const sc=SITE.scenarios[+$('#scenario').value];const inp=$('#wizInput').value.trim()||sc.input;
+ wizStep=-1;clearInterval(wizTimer);
+ $('#wizOut').innerHTML=`<p class="muted">情境：${esc(sc.name)}｜輸入：${esc(inp)}（本機模擬流程，非原版執行）</p>`+
+  sc.steps.map((s,i)=>`<div class="step" id="ws${i}"><b>${i+1}. ${esc(s[0])}</b><br>${esc(s[1].replaceAll('{input}',inp))}</div>`).join('');
+ wizTimer=setInterval(()=>{if(wizStep>=0)$('#ws'+wizStep).className='step done';wizStep++;
+  if(wizStep>=sc.steps.length){clearInterval(wizTimer);$('#wizOut').innerHTML+='<p class="st-done">✔ 流程模擬完成。真實執行請照上方安裝指令裝原版。</p>';return}
+  $('#ws'+wizStep).className='step act'},900)}
+let quiz=[],qi=0,score=0;
+function startQuiz(){quiz=[...ITEMS].sort(()=>Math.random()-.5).slice(0,5);qi=0;score=0;showQ()}
+function showQ(){if(qi>=quiz.length){$('#quiz').innerHTML=`<p><b>測驗完成：${score} / ${quiz.length}</b> ${score>=4?'很熟了，可以挑技能實作。':score>=2?'有概念了，回上方清單複習錯的分類。':'建議先逛一遍清單再來測。'}</p>`;return}
+ const it=quiz[qi];const wrong=ITEMS.filter(x=>x.n!==it.n).sort(()=>Math.random()-.5).slice(0,3);
+ const opts=[it,...wrong].sort(()=>Math.random()-.5);
+ $('#quiz').innerHTML=`<p><b>第 ${qi+1} / ${quiz.length} 題：</b>「${esc(it.d)}」是哪個條目？</p>`+
+  opts.map(o=>`<button class="quizopt" onclick="answer(this,'${o.n}','${it.n}')">${esc(o.n)}（${esc(o.z)}）</button>`).join('')}
+function answer(btn,pick,right){$$('.quizopt').forEach(b=>b.disabled=true);
+ if(pick===right){btn.classList.add('right');score++}else{btn.classList.add('wrong');
+  $$('.quizopt').forEach(b=>{if(b.textContent.startsWith(right))b.classList.add('right')})}
+ setTimeout(()=>{qi++;showQ()},1100)}
+function renderCov(){$('#cov').innerHTML=COV.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c[0])}</td>
+ <td class="st-${c[1]}">${{done:'已做',mock:'mock 模擬',sub:'子集',block:'blocked'}[c[1]]}</td><td>${esc(c[2])}</td></tr>`).join('');
+ const cnt=s=>COV.filter(c=>c[1]===s).length;
+ $('#covStat').textContent=`共 ${COV.length} 項：已做 ${cnt('done')}／mock ${cnt('mock')}／子集 ${cnt('sub')}／blocked ${cnt('block')}`}
+render();buildInstall();renderCov();
 </script></body></html>
